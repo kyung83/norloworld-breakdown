@@ -78,8 +78,8 @@ const data = rawData ? JSON.parse(rawData) : {};
 
     if (!selectedDriver.name) newInvalidFields['driver'] = true;
     if (!date) newInvalidFields['date'] = true;
-    if (!truckNumber) newInvalidFields['truckNumber'] = true; 
-    if (!trailerNumber) newInvalidFields['trailerNumber'] = true; 
+    if (!truckNumber?.name) newInvalidFields['truckNumber'] = true;
+    if (!trailerNumber?.name) newInvalidFields['trailerNumber'] = true;
     if (!selectedState.name) newInvalidFields['state'] = true;
     if (!city) newInvalidFields['city'] = true;
     if (!selectedRepairType.name) newInvalidFields['repairType'] = true;
@@ -196,7 +196,7 @@ const data = rawData ? JSON.parse(rawData) : {};
 
         <ComboBox
           title="* Driver Name"
-          items={data.drivers.map((name, i) => ({ id: i, name }))}
+          items={(data.drivers || []).map((name, i) => ({ id: i, name }))}
           selectedPerson={selectedDriver}
           setSelectedPerson={setSelectedDriver}
           isInvalid={invalidFields.driver}
@@ -205,7 +205,7 @@ const data = rawData ? JSON.parse(rawData) : {};
         <div className="flex flex-col">
           <ComboBoxNumber
             title="* Truck #"
-            items={data.trucks.map((name, i) => ({ id: i, name }))}
+            items={(data.trucks || []).map((name, i) => ({ id: i, name }))}
             selectedPerson={truckNumber}
             setSelectedPerson={setTruckNumber}
             isInvalid={invalidFields.truckNumber}
@@ -215,7 +215,7 @@ const data = rawData ? JSON.parse(rawData) : {};
         <div className="flex flex-col">
           <ComboBoxNumber
             title="* Trailer #"
-            items={data.trailers.map((name, i) => ({ id: i, name }))}
+            items={(data.trailers || []).map((name, i) => ({ id: i, name }))}
             selectedPerson={trailerNumber}
             setSelectedPerson={setTrailerNumber}
             isInvalid={invalidFields.trailerNumber}
@@ -224,7 +224,7 @@ const data = rawData ? JSON.parse(rawData) : {};
 
         <ComboBox
           title="* State"
-          items={data.states.map((name, i) => ({ id: i, name }))}
+          items={(data.states || []).map((name, i) => ({ id: i, name }))}
           selectedPerson={selectedState}
           setSelectedPerson={setSelectedState}
           isInvalid={invalidFields.state}
@@ -243,7 +243,7 @@ const data = rawData ? JSON.parse(rawData) : {};
         </div>
         <ComboBox
           title="* Repair Type"
-          items={data.repairTypes.map((name, i) => ({ id: i, name }))}
+          items={(data.repairTypes || []).map((name, i) => ({ id: i, name }))}
           selectedPerson={selectedRepairType}
           setSelectedPerson={setSelectedRepairType}
           isInvalid={invalidFields.repairType}
